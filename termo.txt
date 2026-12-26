@@ -1,0 +1,56 @@
+REGISTRO DE CONSENTIMENTO LIVRE E ESCLARECIDO
+
+Pesquisa com Ambiente Virtual
+
+Título da Pesquisa:
+
+Impactos da forma de ambientes urbanos na navegação humana
+
+Pesquisador Responsável:
+Caio Garcia de Almeida Cacholas
+Universidade Federal Fluminense (UFF)
+Programa de Pós-Graduação em PPGAU
+E-mail: caiocacholas@id.uff.br
+
+Orientador:
+Vinicius M. Netto
+Universidade Federal Fluminense (UFF)/ Universidade do Porto, Portugal (CITTA | FEUP).
+
+Instituição:
+Universidade Federal Fluminense (UFF)
+R. Passo da Pátria, 156 - São Domingos, Niterói - RJ, 24210-240
+
+Introdução:
+Você está sendo convidado(a) a participar voluntariamente de uma pesquisa acadêmica que integra uma tese de doutorado da Universidade Federal Fluminense. Este registro apresenta os objetivos, os procedimentos, os riscos e os seus direitos. Antes de decidir, leia o documento e esclareça eventuais dúvidas com o pesquisador. Uma cópia pode ser obtida na página da pesquisa.
+
+Objetivo da Pesquisa:
+A pesquisa investiga a relação entre a forma dos ambientes urbanos e a orientação das pessoas. Busca compreender como as características das ruas contribuem para o reconhecimento de lugares e para a escolha de direções durante um percurso.
+
+Procedimentos:
+A participação é destinada a pessoas com 18 anos ou mais que ainda não tenham participado da pesquisa ou de testes anteriores com os mesmos cenários. O sorteio define qual atividade será apresentada primeiro, P1 ou P2. Ao final, o participante poderá encerrar ou, após autorizar o envio, optar pela outra atividade. Após concluir ambas, poderá também optar pelo P3. A recusa de qualquer convite não afeta a participação anterior.
+A atividade poderá ser realizada em computador com monitor, teclado e mouse ou controle de jogos, em smartphone com comandos por toque ou controle de jogos, ou em realidade virtual com controles próprios, em computador com visor ou nos visores Quest 2 e Quest 3.
+Após a prática dos controles, o participante caminhará seguindo setas no chão, com liberdade para parar e olhar ao redor. No P1, percorrerá três caminhos e procurará um destino sem guia (cerca de 12 minutos). No P2, percorrerá oito ruas e tentará identificar a área a que pertencem quatro ruas novas (8 a 12 minutos).
+No P3, etapa opcional de avaliação do procedimento, conhecerá duas áreas em quatro caminhadas curtas. Depois, seguirá as setas por quatro caminhos até a mesma estação. Após uma breve vista em movimento ou um intervalo sem imagem urbana, tentará encontrar a estação sem guia (mais 25 a 35 minutos). As durações são estimativas. O ritmo individual, as pausas, a leitura do termo e o carregamento podem ampliá-las.
+Serão solicitadas informações sobre faixa etária, escolaridade, área de formação, gênero, correção visual e experiência com os controles. Também serão apresentadas questões sobre a atividade, as decisões e o conforto durante a participação. Evite incluir nomes ou outros dados que permitam identificar pessoas nas respostas abertas.
+
+Riscos:
+O deslocamento no ambiente virtual poderá causar fadiga visual, desconforto, tontura, desorientação ou náusea. Recomenda-se utilizar o visor em local livre de obstáculos, respeitar os limites de segurança do equipamento e interromper a atividade ao primeiro sinal de desconforto. O deslocamento virtual é feito pelos controles. Não é necessário caminhar fisicamente pelo ambiente.
+Em caso de desconforto ou intercorrência, interrompa a sessão e contate o pesquisador para orientação e assistência.
+
+Confidencialidade:
+Um código aleatório permitirá relacionar as atividades da mesma pessoa e a ordem de realização. As informações de perfil serão reutilizadas nas atividades seguintes. Após o aceite e a confirmação dos critérios de participação, o sistema registrará a reserva da vaga, a versão do termo, a lista atribuída, a data e a situação da sessão. Caso o participante desista após a reserva, a vaga permanecerá contabilizada.
+As respostas e os registros de percurso, posição e direção da câmera virtual, escolhas, tempos, pausas, dispositivo, controles, modo gráfico, dimensões de exibição e falhas técnicas permanecerão temporariamente no navegador. A pesquisa não utiliza a câmera ou o microfone do participante para gravar imagens ou áudio.
+Ao concluir ou interromper a atividade, o participante poderá obter uma cópia dos registros, descartá-los ou autorizar o envio, inclusive de dados parciais. Cada envio exige autorização específica. Descartar a atividade atual preserva as anteriores já enviadas. A página é hospedada no GitHub Pages. O recebimento utiliza serviços do Google e uma pasta privada do Google Drive sob responsabilidade do pesquisador. O acesso será restrito à equipe de pesquisa.
+Após a coleta, os arquivos serão transferidos para armazenamento institucional protegido e as cópias da plataforma de coleta serão removidas. Os dados serão utilizados para fins acadêmicos e científicos, com preservação da identidade dos participantes na divulgação dos resultados.
+
+Direitos do Participante:
+A participação é voluntária. É assegurado o direito de recusar a participação, deixar de responder a perguntas, pausar ou encerrar a atividade a qualquer momento, sem justificativa, penalidade ou prejuízo. A confirmação da idade e da ausência de participação anterior é necessária para a inclusão nesta etapa.
+Para solicitar a retirada dos dados após o envio, informe ao pesquisador o código de participação fornecido na confirmação. Após a anonimização definitiva, a localização de um registro individual poderá ser inviável. Ao utilizar equipamento compartilhado, descarte o rascunho antes de sair ou limpe os dados do site se a sessão tiver sido abandonada.
+Não há remuneração ou benefício individual garantido. A pesquisa poderá contribuir para o conhecimento sobre orientação em ambientes urbanos. A participação utiliza equipamento e conexão à internet, com transferência de dados que varia conforme as atividades escolhidas e pode ultrapassar 300 MB. São assegurados os direitos ao ressarcimento de despesas decorrentes da participação e à assistência e indenização por danos decorrentes da pesquisa.
+
+Contato:
+Para esclarecimentos, assistência, solicitação de retirada ou acesso ao resumo dos resultados, entre em contato com o pesquisador responsável pelo e-mail caiocacholas@id.uff.br.
+O Comitê de Ética em Pesquisa em Ciências Humanas, Sociais e Sociais Aplicadas da UFF pode ser consultado sobre os direitos dos participantes. E-mail eticahumanas.comite@id.uff.br, telefone (21) 2629-5119. Rua Passo da Pátria, 156, São Domingos, Niterói, RJ, CEP 24210-240, Campus da Praia Vermelha, Instituto de Física, torre nova, 3º andar.
+
+Declaração de Consentimento:
+Declaro que fui devidamente informado(a) sobre os objetivos, os procedimentos e os riscos desta pesquisa. Tive a oportunidade de esclarecer minhas dúvidas e aceito participar voluntariamente. Estou ciente de que posso desistir a qualquer momento, sem prejuízos, e de que a transmissão das minhas respostas dependerá de autorização específica ao final de cada atividade. Autorizo a utilização dos dados que decidir enviar para fins acadêmicos e científicos.
