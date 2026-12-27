@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Teste da equipe | Caminhos Urbanos</title><link rel="stylesheet" href="estilo.css?r=742"><style>
+.loginTeam{max-width:590px;margin-top:clamp(24px,11vh,132px)}
+.access-label{display:block;font-weight:600;margin-top:1.6em;margin-bottom:.4em}
+.access-entry{display:flex;gap:8px;margin-bottom:.45em}
+.access-entry input{width:100%;min-width:0;font-size:1.07rem;letter-spacing:.08em;background:#09202d}
+#feedback{color:var(--warm);font-size:1rem}
+#feedback:empty{display:none}
+#ordemEquipe{display:block;margin:.35em 0 1.2em}
+.teamPick select{margin-bottom:.14em}
+#entrarEquipe{width:100%}
+@media(max-width:520px){.access-entry button{font-size:.9rem;padding:.7em}.access-entry input{padding:.7em;font-size:1rem}.loginTeam{margin-top:15px}}
+</style></head><body>
+<canvas id="gpu" hidden></canvas><div hidden><span id="renderer"></span><span id="gpu-mode"></span><span id="gl-mode"></span><span id="current-api"></span><label hidden><input type="checkbox" id="ambient"></label></div><canvas id="cena" width="1280" height="720" tabindex="0" hidden></canvas>
+<header><span class="brand"><i></i>CAMINHOS URBANOS</span><span class="tag">Teste da equipe</span><button class="quiet" id="cheia">Tela cheia</button></header>
+<main class="shell" id="main"></main>
+<div id="hud" hidden><button id="pausa">Pausa</button><div id="move" hidden><div id="knob"></div></div><div id="look" hidden></div><div id="leg"></div></div>
+<div id="busy" class="center"><div style="width:min(520px,89vw)"><span class="label">Caminhos Urbanos</span><p id="msg">Preparando a atividade…</p><progress id="prog"></progress></div></div>
+<div id="modal" hidden></div>
+<script src="equipe-config.js?r=742t1"></script><script src="cena.js"></script><script src="medidas.js"></script><script src="registro.js"></script><script src="webgpu.js"></script><script src="ponte.js"></script><script src="listas.js"></script><script src="equipe.js?r=742t1"></script></body></html>
