@@ -24,3 +24,5 @@
 .entrance #ler{min-width:10.6em}
 .entrance #ler:disabled{cursor:default}
 @media(max-width:560px){header .tag{display:none}.entrance .line{align-items:center;justify-content:center}.entrance #ler{width:100%}#ajustes{padding:0 12px}#perfilAtual{margin-left:0}.entrance .lead{font-size:1.05rem}}
+
+#busy{background:#071b28}

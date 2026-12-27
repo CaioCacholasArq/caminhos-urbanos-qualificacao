@@ -11,6 +11,7 @@ function record(event,details={}){
 const cfg=window.CU74, local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const demo=local&&!cfg.endpoint, live=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.endpoint);
 const edicao='CU10-R74.2';
+const revisaoMotor='R77.1', pacoteSHA='138b98a704398525352bc6dc2ab385f2ddb8c1020eea36d17ec28f72a04623fd';
 if(cfg.edicao!==edicao)throw Error('Arquivos incompatíveis. Atualize a página.');
 const key=edicao+'-'+(demo?'ensaio':'rodada')+'-'+cfg.termo.slice(0,16);
 const rawFetch=window.fetch.bind(window),assets=new Map();
@@ -410,7 +411,7 @@ async function home(){
    if(!d.closed)try{await startPlatform()}catch(err){return fault(err)}
    s=d;task=plans[s.lista];
    if(s.closed)return ending();
-   record('retomada');
+   if(s.revisaoMotor!==revisaoMotor)s.trocaMotor={para:revisaoMotor,tentativas:s.attempts.length};record('retomada');
    const a=s.attempts.at(-1);
    if(a&&!a.reason){closeAttempt(a,'interrupcao');record('reinicio_por_interrupcao')}
    draw()
@@ -459,7 +460,7 @@ function initialize(r,answers){
  task=plans[r.alocacao.code];
  const n=r.alocacao.etapa;
  closed=false;media=null;paused=false;activeItem=null;
- s={version,edicao,id:r.id,participante:r.participante,aceite:r.aceite,ensaio:demo,coleta:!demo,modo:task.protocolo==='P2'?'manual':'caminhada',distribuicao:'web',equipamento:profileInfo(),lista:task.lista,alocacao:r.alocacao,condicao:task.condition,geometria:task.sha,familia:task.family,termo:cfg.termo,itensHash:cfg.itens,begin:now(),events:[],answers,attempts:[],step:n===1?4:9};
+ s={version,edicao,revisaoMotor,pacoteSHA,id:r.id,participante:r.participante,aceite:r.aceite,ensaio:demo,coleta:!demo,modo:task.protocolo==='P2'?'manual':'caminhada',distribuicao:'web',equipamento:profileInfo(),lista:task.lista,alocacao:r.alocacao,condicao:task.condition,geometria:task.sha,familia:task.family,termo:cfg.termo,itensHash:cfg.itens,begin:now(),events:[],answers,attempts:[],step:n===1?4:9};
  Object.assign(s,task.bloco?P1.info(task,r.alocacao):task.protocolo==='P3'?{par:task.par,sequencia:task.sequencia,origem:task.origem,posicao:task.posicao,viabilidade:true,motorP3:'CU10-R74',cenarioP3:task.itens[4].k,vidro:'uniforme_5_16',paredes:'sem_pesos_espaciais_1338',lods:'automaticos'}:{vidro:'uniforme_5_16',preparacao:'exploracao_livre',paredes:'sem_pesos_espaciais_1338',lods:'automaticos',par:'P2'+task.family});
  record('abertura',{monitor:[screen.width,screen.height,innerWidth,innerHeight,devicePixelRatio],termo:s.termo,perfilReutilizado:n>1});
  save();draw()
@@ -504,7 +505,7 @@ async function ending(){
  async function sendIt(){
    if(send.disabled||(!demo&&!consent.checked))return;
    lock(true);
-   if(consent){consent.disabled=el('descartar').disabled=true;s.autorizouEnvio=true;await save()}
+   if(consent){consent.disabled=el('descartar').disabled=true;s.autorizouEnvio=true;s.conferencia=Conferencia.verificar(s,task,cfg);await save()}
    el('avisos').textContent='Aguarde a confirmação…';
    try{
      const r=demo?{estado:'ensaio',id:s.id}:await api('enviar',{id:s.id,autorizo:true,dados:JSON.stringify(s)});
@@ -521,13 +522,25 @@ async function ending(){
  handle('enviar',sendIt)
 }
 window.cuTransition=t=>{if(media){media.inicioTransicao=t;record('transicao',{t})}};
+// O fim da cortina, o desenho no motor e a liberação não são o mesmo evento.
+window.cuDrawn=ms=>{
+ if(media?.stage!=='search')return;
+ media.desenhoMs=ms;record('primeiro_desenho_busca',{msDesdeCortinaRetirada:ms})
+};
+window.cuControls=ms=>{
+ if(media?.stage!=='search')return;
+ media.controlesMs=ms;clearAxes();keys.clear();
+ el('move').hidden=el('look').hidden=profile!=='touch'||paused;
+ record('controles_busca',{msDesdeCortinaRetirada:ms});save()
+};
 window.cuSearch=dt=>{
  const a=media;
  if(!a||a.stage!=='film')return;
  a.transicaoMs=Math.round(dt*1000);closeAttempt(a,'film');
+ record('fim_cortina',{duracaoMs:a.transicaoMs});
  activeItem={item:task.itens[4],stage:'search',legend:'Encontre a estação'};
- media=fresh('search');media.map=a.map;media.label='Estação';media.guia=false;media.dimensoes=[canvas.width,canvas.height];
- clearAxes();keys.clear();s.attempts.push(media);record('pronto',{stage:'search'});el('leg').textContent=activeItem.legend;save()
+ media=fresh('search');media.map=a.map;media.label='Estação';media.indiceIntervalo=s.attempts.indexOf(a);media.guia=false;media.dimensoes=[canvas.width,canvas.height];
+ clearAxes();keys.clear();registrarTela();s.attempts.push(media);record('pronto',{stage:'search'});el('leg').textContent=activeItem.legend;save()
 };
 function reportWalk(a){
  const item=task.itens[task.cards[a.step].seq];
@@ -547,6 +560,11 @@ function reportWalk(a){
 // O motor R67 endereça os mapas a partir da raiz. A publicação pode estar em uma subpasta.
 window.fetch=async function(input,init){
  const url=new URL(input instanceof Request?input.url:input,document.baseURI);
+ if(url.href===new URL('cena.pck',document.baseURI).href){
+   const resp=await rawFetch(url.href+'?r=771',init),data=await resp.arrayBuffer();
+   if(!resp.ok||await digest(data)!==pacoteSHA)throw Error('Versão do motor incompatível. Atualize a página.');
+   return new Response(data,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(data.byteLength)}})
+ }
  const file=url.pathname.slice(1);
  if(url.origin===location.origin&&/^(?:T00|B74|C74|R\d\d|X[12]0)(?:\.json|\.local|\.\d+\.bin)$/.test(file)){
    if(assets.has(file))return new Response(assets.get(file),{status:200,headers:{'Content-Type':file.endsWith('.json')?'application/json':'application/octet-stream'}});
@@ -585,7 +603,7 @@ async function prepareNet(item,stage){
  }finally{assets.clear()}
 }
 function registrarTela(){
- if(!media||!['film','manual'].includes(media.stage))return;
+ if(!media)return;
  const rect=canvas.getBoundingClientRect();
  const d=[canvas.width,canvas.height,+rect.width.toFixed(2),+rect.height.toFixed(2),window.devicePixelRatio];
  const history=media.apresentacao??=[];
@@ -599,7 +617,10 @@ function fresh(code){
 }
 function closeAttempt(run,reason){
  if(run.ultimaAmostra&&run.ultimaAmostra[0]>run.track.at(-1)?.[0])run.track.push(run.ultimaAmostra);
- if(run.stage==='film'){run.previsto=10;run.desvioMs=Math.round(1000*(run.active-10))}
+ if(run.stage==='film'){
+   run.previsto=10;run.desvioUltimaAmostraMs=Math.round(1000*(run.active-10));
+   run.desvioMs=Number.isFinite(run.inicioTransicao)?Math.round(1000*(run.inicioTransicao-10)):null
+ }
  run.reason=reason;run.end=now()-s.begin;
  if(run.stage==='manual'&&task.protocolo==='P2')reportWalk(run);
  if(run.stage==='search'){
@@ -640,7 +661,7 @@ function end(reason){
     r.revisarExposicao||=runs.length!==12;
     r.revisarExposicao=!!r.revisarExposicao||!r.exposicaoCompleta||s.events.some(e=>e.event==='falha'||e.event==='retomada')
  }
- record('encerramento',{reason});ending()
+ record('encerramento',{reason});s.conferencia=Conferencia.verificar(s,task,cfg);ending()
 }
 function next(value){
  if(s.closed)return;
@@ -701,7 +722,9 @@ async function launch(item,stage,legend){
  activeItem={item,stage,legend};record('carregando',{mapa:item.k});save();
  try{
   await prepareNet(trialItem(item,stage),stage);
-  media=fresh(stage);media.map=item.k;media.label=item.title;
+  media=fresh(stage);media.map=item.k;
+  if(stage==='film'){media.cenaVisivel=!item.espera;media.tipoIntervalo=item.espera?'espera':'prévia'}
+  media.label=item.title;
   if(task.bloco){media.origem=item.origem;media.destino=item.destino;media.guia=stage!=='search';media.dimensoes=[canvas.width,canvas.height]}
   media.lod='automático';
   registrarTela();s.attempts.push(media);record('pronto',{stage});save();
@@ -711,6 +734,7 @@ async function launch(item,stage,legend){
 }
 window.sample55=(t,x,z,yaw,pitch,j,d,hx,hy,hz,roll)=>{
  if(!media||paused)return;
+ if(media.frames===1)media.primeiroIntervaloMs=Math.round(1000*(t-media.active));
  media.ultimaAmostra=[t,x,z,yaw,pitch].map(v=>+v.toFixed(4));
  if(media.stage==='film'&&t-media.active>(media.maiorIntervalo?.duracao||0))media.maiorIntervalo={inicio:media.active,fim:t,duracao:t-media.active};
  media.intervaloMaxMs=Math.max(media.intervaloMaxMs||0,Math.round(1000*(t-media.active)));media.frames++;media.active=t;
